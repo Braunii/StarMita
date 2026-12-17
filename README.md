@@ -2,7 +2,7 @@
 
 A simple, customizable browser start page. React + Vite.
 
-- Wallpaper: built-in, uploaded, or from a URL
+- Wallpaper: pink gradient by default, or upload an image / paste a URL. To get a local default image, put it at `src/assets/wallpaper.jpeg` (gitignored)
 - Filters: blur, brightness, contrast, saturation, hue, grayscale, color overlay
 - Search: Startpage (default), Google, DuckDuckGo, Bing, Brave, or a custom URL
 

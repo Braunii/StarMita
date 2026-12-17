@@ -1,8 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
-import defaultWallpaper from './assets/wallpaper.jpeg'
 import Settings from './Settings'
 import { DEFAULTS, ENGINES, useSettings } from './useSettings'
 import { deleteImage, loadImage, saveImage } from './imageStore'
+
+// Optional local wallpaper (gitignored): used if src/assets/wallpaper.jpeg exists, otherwise the gradient.
+const localWallpaper = Object.values(
+  import.meta.glob('./assets/wallpaper.jpeg', { eager: true, query: '?url', import: 'default' }),
+)[0]
+
+const GRADIENT =
+  'radial-gradient(circle at 18% 12%, #ffc2e0 0%, transparent 50%), ' +
+  'radial-gradient(circle at 85% 90%, #8a5cff 0%, transparent 55%), ' +
+  'linear-gradient(135deg, #ff7eb6 0%, #d45bc4 55%, #8f4fd6 100%)'
 
 function searchUrl(settings, query) {
   let template = ENGINES[settings.engine]?.url
@@ -78,7 +87,7 @@ export default function App() {
     }
   }
 
-  let image = defaultWallpaper
+  let image = localWallpaper
   if (settings.wallpaper === 'upload' && uploadedUrl) image = uploadedUrl
   if (settings.wallpaper === 'url' && settings.imageUrl) image = settings.imageUrl
 
@@ -96,7 +105,7 @@ export default function App() {
       <div
         className="background"
         style={{
-          backgroundImage: `url(${JSON.stringify(image)})`,
+          backgroundImage: image ? `url(${JSON.stringify(image)})` : GRADIENT,
           filter,
           // overscan so blurred edges don't fade out
           inset: -settings.blur * 2,
