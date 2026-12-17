@@ -14,11 +14,3 @@ Settings are stored in your browser only.
 npm install
 npm run dev
 ```
-
-## Host on GitHub Pages
-
-1. Create a repository on GitHub and push this folder to its `main` branch.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds and publishes the page on every push. It will be at `https://<username>.github.io/<repo>/`.
-
-Then set that URL as your browser's homepage (or as the new tab page, using an extension such as New Tab Override on Firefox).
