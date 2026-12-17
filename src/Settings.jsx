@@ -137,6 +137,65 @@ export default function Settings({
       </section>
 
       <section>
+        <h3>Widgets</h3>
+        <label className="field inline">
+          Greeting
+          <input
+            type="checkbox"
+            checked={settings.showGreeting}
+            onChange={(e) => update({ showGreeting: e.target.checked })}
+          />
+        </label>
+        {settings.showGreeting && (
+          <label className="field">
+            Your name
+            <input
+              type="text"
+              value={settings.name}
+              onChange={(e) => update({ name: e.target.value })}
+              placeholder="optional"
+            />
+          </label>
+        )}
+        <label className="field inline">
+          Clock
+          <input
+            type="checkbox"
+            checked={settings.showClock}
+            onChange={(e) => update({ showClock: e.target.checked })}
+          />
+        </label>
+        {settings.showClock && (
+          <>
+            <label className="field inline">
+              12-hour format
+              <input
+                type="checkbox"
+                checked={settings.hour12}
+                onChange={(e) => update({ hour12: e.target.checked })}
+              />
+            </label>
+            <label className="field inline">
+              Show seconds
+              <input
+                type="checkbox"
+                checked={settings.seconds}
+                onChange={(e) => update({ seconds: e.target.checked })}
+              />
+            </label>
+          </>
+        )}
+        <label className="field inline">
+          Date
+          <input
+            type="checkbox"
+            checked={settings.showDate}
+            onChange={(e) => update({ showDate: e.target.checked })}
+          />
+        </label>
+      </section>
+
+      <section>
         <h3>Search</h3>
         <label className="field">
           Search engine

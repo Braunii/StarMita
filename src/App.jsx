@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import Settings from './Settings'
+import Widgets from './Widgets'
 import { DEFAULTS, ENGINES, useSettings } from './useSettings'
 import { deleteImage, loadImage, saveImage } from './imageStore'
 
@@ -121,6 +122,7 @@ export default function App() {
 
       <main>
         <div className="search">
+          <Widgets settings={settings} />
           <form
             className="bar"
             onSubmit={search}

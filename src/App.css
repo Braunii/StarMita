@@ -327,3 +327,49 @@ main {
 .gear[aria-expanded='true'] {
   visibility: hidden;
 }
+
+.widgets {
+  position: absolute;
+  bottom: calc(100% + 28px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+.greeting {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.clock {
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: 22px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+@media (max-width: 520px) {
+  .greeting {
+    font-size: 20px;
+  }
+
+  .clock {
+    font-size: 64px;
+  }
+
+  .date {
+    font-size: 17px;
+  }
+}

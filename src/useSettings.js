@@ -26,6 +26,12 @@ export const DEFAULTS = {
   engine: 'startpage',
   customUrl: '',
   placeholder: 'Search...',
+  showClock: true,
+  showDate: true,
+  showGreeting: true,
+  hour12: false,
+  seconds: false,
+  name: '',
   newTab: false,
 }
 
