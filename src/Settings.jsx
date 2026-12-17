@@ -1,0 +1,198 @@
+import { useRef, useState } from 'react'
+import { ENGINES } from './useSettings'
+
+const FILTERS = [
+  ['blur', 'Blur', 0, 30, 'px'],
+  ['brightness', 'Brightness', 0, 200, '%'],
+  ['contrast', 'Contrast', 0, 200, '%'],
+  ['saturate', 'Saturation', 0, 300, '%'],
+  ['hue', 'Hue', 0, 360, '°'],
+  ['grayscale', 'Grayscale', 0, 100, '%'],
+]
+
+function Slider({ label, value, min = 0, max = 100, unit, onChange }) {
+  return (
+    <label className="field">
+      <span className="field-head">
+        {label}
+        <output>
+          {value}
+          {unit}
+        </output>
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
+    </label>
+  )
+}
+
+export default function Settings({
+  open,
+  onClose,
+  settings,
+  update,
+  onUpload,
+  onReset,
+  hasUpload,
+}) {
+  const fileInput = useRef(null)
+  const [url, setUrl] = useState(settings.imageUrl)
+  const [error, setError] = useState('')
+
+  async function pickFile(e) {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    setError('')
+    if (!file.type.startsWith('image/')) return setError('That file is not an image.')
+    try {
+      await onUpload(file)
+    } catch {
+      setError("Couldn't save the image in this browser. It will be gone after a reload.")
+    }
+  }
+
+  function applyUrl(e) {
+    e.preventDefault()
+    const value = url.trim()
+    if (!value) return
+    setError('')
+    const img = new Image()
+    img.onload = () => update({ wallpaper: 'url', imageUrl: value })
+    img.onerror = () => setError("Couldn't load an image from that URL.")
+    img.src = value
+  }
+
+  return (
+    <aside className={`settings${open ? ' open' : ''}`} inert={!open}>
+      <header>
+        <h2>Settings</h2>
+        <button className="close" onClick={onClose} aria-label="Close settings">
+          ×
+        </button>
+      </header>
+
+      <section>
+        <h3>Wallpaper</h3>
+        <input ref={fileInput} type="file" accept="image/*" hidden onChange={pickFile} />
+        <button onClick={() => fileInput.current.click()}>Upload image</button>
+        {hasUpload && settings.wallpaper !== 'upload' && (
+          <button onClick={() => update({ wallpaper: 'upload' })}>Use uploaded image</button>
+        )}
+        <form className="row" onSubmit={applyUrl}>
+          <input
+            type="text"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://… image URL"
+            aria-label="Image URL"
+          />
+          <button type="submit">Set</button>
+        </form>
+        {error && <p className="error">{error}</p>}
+        <button
+          disabled={settings.wallpaper === 'default'}
+          onClick={() => update({ wallpaper: 'default' })}
+        >
+          Use default
+        </button>
+      </section>
+
+      <section>
+        <h3>Filters</h3>
+        {FILTERS.map(([key, label, min, max, unit]) => (
+          <Slider
+            key={key}
+            label={label}
+            min={min}
+            max={max}
+            unit={unit}
+            value={settings[key]}
+            onChange={(v) => update({ [key]: v })}
+          />
+        ))}
+      </section>
+
+      <section>
+        <h3>Overlay</h3>
+        <label className="field inline">
+          Color
+          <input
+            type="color"
+            value={settings.overlayColor}
+            onChange={(e) => update({ overlayColor: e.target.value })}
+          />
+        </label>
+        <Slider
+          label="Opacity"
+          unit="%"
+          value={settings.overlayOpacity}
+          onChange={(v) => update({ overlayOpacity: v })}
+        />
+      </section>
+
+      <section>
+        <h3>Search</h3>
+        <label className="field">
+          Search engine
+          <select value={settings.engine} onChange={(e) => update({ engine: e.target.value })}>
+            {Object.entries(ENGINES).map(([key, { name }]) => (
+              <option key={key} value={key}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {settings.engine === 'custom' && (
+          <label className="field">
+            URL (%s is replaced with the query)
+            <input
+              type="text"
+              value={settings.customUrl}
+              onChange={(e) => update({ customUrl: e.target.value })}
+              placeholder="https://example.com/search?q=%s"
+            />
+          </label>
+        )}
+        <label className="field">
+          Placeholder
+          <input
+            type="text"
+            value={settings.placeholder}
+            onChange={(e) => update({ placeholder: e.target.value })}
+          />
+        </label>
+        <Slider
+          label="Search bar opacity"
+          unit="%"
+          value={settings.barOpacity}
+          onChange={(v) => update({ barOpacity: v })}
+        />
+        <label className="field inline">
+          Open results in a new tab
+          <input
+            type="checkbox"
+            checked={settings.newTab}
+            onChange={(e) => update({ newTab: e.target.checked })}
+          />
+        </label>
+      </section>
+
+      <button
+        className="reset"
+        onClick={() => {
+          setUrl('')
+          setError('')
+          onReset()
+        }}
+      >
+        Reset to defaults
+      </button>
+    </aside>
+  )
+}

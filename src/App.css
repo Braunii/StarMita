@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #0d0814;
+  color: #fff;
+  font-family: Quicksand, ui-rounded, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+.background,
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+main {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.search {
+  width: min(648px, 100%);
+  position: relative;
+  top: 6%;
+}
+
+.bar {
+  display: flex;
+  align-items: stretch;
+  height: 70px;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  border-radius: 22px;
+  background: rgb(65 25 70 / var(--bar-opacity));
+  backdrop-filter: blur(3px);
+  transition: box-shadow 0.25s;
+}
+
+.bar:focus-within {
+  box-shadow: 0 0 22px rgb(255 130 210 / 0.35);
+}
+
+.bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 32px;
+}
+
+.bar input::placeholder {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.bar button {
+  width: 68px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, #2b7f8c, #5b4aa6);
+  color: rgb(255 210 235 / 0.75);
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.bar button:hover,
+.bar button:focus-visible {
+  filter: brightness(1.25);
+  outline: none;
+}
+
+.bar button svg {
+  width: 42px;
+  height: 42px;
+}
+
+.engine {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 22px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.65);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+.gear {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.gear:hover,
+.gear:focus-visible {
+  transform: rotate(60deg);
+  outline: none;
+}
+
+.gear svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.settings {
+  position: fixed;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  width: min(320px, calc(100% - 24px));
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 20px;
+  background: rgb(25 10 35 / 0.72);
+  backdrop-filter: blur(16px);
+  scrollbar-width: thin;
+  visibility: hidden;
+  transform: translateX(calc(-100% - 20px));
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+.settings.open {
+  visibility: visible;
+  transform: none;
+}
+
+.settings header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.settings h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4a0d4;
+}
+
+.settings section,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  gap: 6px;
+  font-size: 14px;
+}
+
+.field.inline {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.field output {
+  color: rgb(255 255 255 / 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings input[type='text'],
+.settings select,
+.settings button {
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  min-width: 0;
+}
+
+.settings select option {
+  background: #25102f;
+}
+
+.settings input:focus-visible,
+.settings select:focus-visible,
+.settings button:focus-visible {
+  border-color: #f4a0d4;
+}
+
+.settings button {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.settings button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.settings button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.settings .close {
+  border: none;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  padding: 2px 9px;
+}
+
+.settings input[type='range'] {
+  width: 100%;
+  accent-color: #e46bb5;
+}
+
+.settings input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #e46bb5;
+}
+
+.settings input[type='color'] {
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1;
+}
+
+.error {
+  font-size: 13px;
+  color: #ff8c9c;
+}
+
+.settings .reset {
+  margin-top: auto;
+}
+
+@media (max-width: 520px) {
+  .bar {
+    height: 56px;
+    border-radius: 18px;
+  }
+
+  .bar input {
+    font-size: 22px;
+    padding: 0 14px;
+  }
+
+  .bar button {
+    width: 56px;
+    border-radius: 16px;
+  }
+
+  .bar button svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.gear[aria-expanded='true'] {
+  visibility: hidden;
+}
