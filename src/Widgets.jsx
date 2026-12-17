@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { greet } from './greetings'
 
 function useNow(intervalMs) {
   const [now, setNow] = useState(() => new Date())
@@ -9,15 +10,9 @@ function useNow(intervalMs) {
   return now
 }
 
-function greeting(hour) {
-  if (hour < 5) return 'Good night'
-  if (hour < 12) return 'Good morning'
-  if (hour < 18) return 'Good afternoon'
-  return 'Good evening'
-}
-
 export default function Widgets({ settings }) {
-  const { showClock, showDate, showGreeting, seconds, hour12, name } = settings
+  const { showClock, showDate, showGreeting, seconds, hour12, name, greetingLangs } = settings
+  const [seed] = useState(Math.random)
   const now = useNow(seconds && showClock ? 1000 : 10000)
   if (!showClock && !showDate && !showGreeting) return null
 
@@ -37,10 +32,7 @@ export default function Widgets({ settings }) {
   return (
     <div className="widgets">
       {showGreeting && (
-        <div className="greeting">
-          {greeting(now.getHours())}
-          {who && `, ${who}`}
-        </div>
+        <div className="greeting">{greet(now.getHours(), who, greetingLangs, seed)}</div>
       )}
       {showClock && <div className="clock">{time}</div>}
       {showDate && <div className="date">{date}</div>}

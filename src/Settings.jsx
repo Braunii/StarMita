@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ENGINES } from './useSettings'
+import { GREETINGS, LANG_IDS } from './greetings'
 
 const FILTERS = [
   ['blur', 'Blur', 0, 30, 'px'],
@@ -146,6 +147,33 @@ export default function Settings({
             onChange={(e) => update({ showGreeting: e.target.checked })}
           />
         </label>
+        {settings.showGreeting && (
+          <div className="field">
+            Greeting languages (picked at random)
+            <div className="langs">
+              {LANG_IDS.map((id) => {
+                const on = settings.greetingLangs.includes(id)
+                return (
+                  <label key={id} className="lang">
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      disabled={on && settings.greetingLangs.length === 1}
+                      onChange={() =>
+                        update({
+                          greetingLangs: on
+                            ? settings.greetingLangs.filter((l) => l !== id)
+                            : [...settings.greetingLangs, id],
+                        })
+                      }
+                    />
+                    {GREETINGS[id].name}
+                  </label>
+                )
+              })}
+            </div>
+          </div>
+        )}
         {settings.showGreeting && (
           <label className="field">
             Your name

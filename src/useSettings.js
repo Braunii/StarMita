@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { LANG_IDS } from './greetings'
 
 const KEY = 'starmita:settings'
 
@@ -29,6 +30,7 @@ export const DEFAULTS = {
   showClock: true,
   showDate: true,
   showGreeting: true,
+  greetingLangs: LANG_IDS,
   hour12: false,
   seconds: false,
   name: '',
