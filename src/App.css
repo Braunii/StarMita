@@ -30,6 +30,12 @@ body {
   background-repeat: no-repeat;
 }
 
+::selection {
+  background: var(--selection-bg, #e46bb5);
+  color: var(--selection-fg, #fff);
+  text-shadow: none;
+}
+
 main {
   position: relative;
   height: 100%;
@@ -339,7 +345,6 @@ main {
   gap: 2px;
   text-align: center;
   text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
-  pointer-events: none;
 }
 
 .greeting {

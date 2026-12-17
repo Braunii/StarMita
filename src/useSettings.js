@@ -24,6 +24,7 @@ export const DEFAULTS = {
   overlayColor: '#000000',
   overlayOpacity: 0,
   barOpacity: 30,
+  selectionColor: '#e46bb5',
   engine: 'startpage',
   customUrl: '',
   placeholder: 'Search...',

@@ -53,6 +53,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // Text-selection highlight, with black or white text chosen for contrast.
+  useEffect(() => {
+    const hex = /^#[0-9a-f]{6}$/i.test(settings.selectionColor) ? settings.selectionColor : DEFAULTS.selectionColor
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+    const dark = 0.299 * r + 0.587 * g + 0.114 * b > 160
+    const root = document.documentElement.style
+    root.setProperty('--selection-bg', hex)
+    root.setProperty('--selection-fg', dark ? '#000' : '#fff')
+  }, [settings.selectionColor])
+
   // Don't keep a stale query around when coming back via the back button.
   useEffect(() => {
     const onShow = (e) => e.persisted && setQuery('')

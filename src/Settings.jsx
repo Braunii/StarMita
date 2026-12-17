@@ -225,6 +225,14 @@ export default function Settings({
 
       <section>
         <h3>Search</h3>
+        <label className="field inline">
+          Text selection color
+          <input
+            type="color"
+            value={settings.selectionColor}
+            onChange={(e) => update({ selectionColor: e.target.value })}
+          />
+        </label>
         <label className="field">
           Search engine
           <select value={settings.engine} onChange={(e) => update({ engine: e.target.value })}>
